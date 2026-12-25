@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحلة للقمر 🌙</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;color:#fff;
+  font-family:Tahoma,Arial,sans-serif;
+  background:radial-gradient(ellipse at bottom,#24134b 0%,#100d25 65%,#080817 100%);
+}
+#stars,.stars2{position:fixed;inset:0;pointer-events:none;background-image:
+ radial-gradient(2px 2px at 20px 30px,#fff,transparent),
+ radial-gradient(1.5px 1.5px at 90px 110px,#fff,transparent),
+ radial-gradient(2px 2px at 180px 70px,#c9c5ff,transparent),
+ radial-gradient(1px 1px at 260px 180px,#fff,transparent);
+ background-size:300px 240px;animation:twinkle 5s ease-in-out infinite alternate}
+.stars2{opacity:.45;transform:scale(1.4);animation-duration:8s}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+main{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px 16px}
+.panel{width:min(100%,650px);text-align:center;padding:35px 22px;border:1px solid #7660a7;border-radius:25px;background:rgba(17,12,43,.58);box-shadow:0 0 45px #6b42a533;backdrop-filter:blur(5px)}
+h1{font-size:clamp(30px,7vw,48px);margin:0 0 18px}
+.subtitle{font-size:18px;color:#ddd2f5;margin-bottom:25px}
+input{width:min(100%,260px);padding:14px;border:2px solid #2477c9;border-radius:14px;background:#05050c;color:#fff;text-align:center;font-size:18px;outline:none}
+button{padding:14px 22px;border:0;border-radius:14px;background:#ffd36d;color:#29203b;font-weight:bold;font-size:17px;cursor:pointer;margin:7px;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+#error{color:#ff9aab;min-height:24px;margin-top:12px}
+#journey{display:none}
+.sky{position:relative;height:440px;margin:10px auto 20px;max-width:520px}
+.planet{position:absolute;border-radius:50%;display:grid;place-items:center;font-size:42px;filter:drop-shadow(0 0 14px #ffe3a0);animation:float 4s ease-in-out infinite}
+.planet:nth-child(1){top:3%;right:8%}.planet:nth-child(2){top:20%;left:8%;animation-delay:.6s}
+.planet:nth-child(3){top:39%;right:12%;animation-delay:1s}.planet:nth-child(4){top:57%;left:12%;animation-delay:1.4s}
+.planet:nth-child(5){top:75%;right:9%;animation-delay:1.8s}.planet:nth-child(6){top:82%;left:10%;animation-delay:2.2s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-13px) rotate(5deg)}}
+.message{border:1px solid #e9c879;border-radius:18px;padding:22px 15px;font-size:19px;line-height:1.8;background:#17102f;min-height:85px}
+.small{color:#c9bee4;font-size:13px;margin-top:20px}
+@media(max-width:480px){.panel{padding:28px 15px}.sky{height:390px}.planet{font-size:36px}}
+</style>
+</head>
+<body>
+<div id="stars"></div><div class="stars2"></div>
+<main>
+<section class="panel" id="login">
+  <h1>رحلة للقمر 🌙</h1>
+  <div class="subtitle">اكتب الباسورد عشان نبدأ الرحلة ✨</div>
+  <input id="password" type="password" inputmode="numeric" placeholder="اكتب الباسورد">
+  <div><button onclick="startJourney()">ابدأ الرحلة 🚀</button></div>
+  <div id="error"></div>
+  <div class="small">رحلة صغيرة وسط نجوم كبيرة ⭐</div>
+</section>
+
+<section class="panel" id="journey">
+  <h1>رحلة للقمر 🌙</h1>
+  <div class="subtitle">دَوّر على الكواكب بالترتيب لحد القمر</div>
+  <div class="sky">
+    <div class="planet">🌕</div><div class="planet">🪐</div>
+    <div class="planet">🌍</div><div class="planet">🔴</div>
+    <div class="planet">🪐</div><div class="planet">🌑</div>
+  </div>
+  <div class="message" id="message">كل طريق بيبعد عليكي بيبقى أحلى لما تكوني فيه ❤️</div>
+  <button onclick="nextMessage()">كمّل الرحلة ✨</button>
+  <div class="small" id="counter">المحطة 1 من 5</div>
+</section>
+</main>
+<script>
+const messages=[
+"كل طريق بيبعد عليكي بيبقى أحلى لما تكوني فيه ❤️",
+"معاكي بحس بالهدوء والأمان، كأن الدنيا كلها سكتت 🌙",
+"حتى لو بينا مسافات، وجودك دايمًا قريب من قلبي ✨",
+"وسط ملايين النجوم، في نجمة واحدة ليها مكان مختلف ⭐",
+"وصلنا للقمر... بس أحلى حاجة في الرحلة كانت وجودك فيها 💜"
+];
+let current=0;
+function startJourney(){
+  const pass=document.getElementById('password').value;
+  if(pass==="16112010"){
+    document.getElementById('login').style.display='none';
+    document.getElementById('journey').style.display='block';
+  }else{
+    document.getElementById('error').textContent='الباسورد مش صحيح، جرّب تاني 🌙';
+  }
+}
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')startJourney()});
+function nextMessage(){
+  current=(current+1)%messages.length;
+  document.getElementById('message').textContent=messages[current];
+  document.getElementById('counter').textContent=`المحطة ${current+1} من ${messages.length}`;
+}
+</script>
+</body>
+</html>
